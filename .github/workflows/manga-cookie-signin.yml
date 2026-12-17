@@ -2,7 +2,7 @@ name: B站漫畫 Cookie 簽到
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 0 * * *"
+    - cron: "0 20 * * *"
 jobs:
   signin:
     runs-on: ubuntu-latest
