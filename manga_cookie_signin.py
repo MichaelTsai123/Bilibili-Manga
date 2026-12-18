@@ -12,6 +12,12 @@ try:
 except Exception:
     code = None
     msg = ""
+for name in ("GetClockInInfo", "ReceiveClockInReward", "ClockInReward", "GetClockInReward"):
+    try:
+        x = requests.post(f"https://manga.bilibili.com/twirp/activity.v1.Activity/{name}", headers=h, data={"platform": "android"}, timeout=30)
+        print(name + ":", x.status_code, x.text)
+    except Exception as e:
+        print(name + ":", "ERROR", repr(e))
 if code == 0:
     print("簽到成功")
 elif ("already" in msg.lower() or code == "invalid_argument") and "platform" not in msg.lower():
