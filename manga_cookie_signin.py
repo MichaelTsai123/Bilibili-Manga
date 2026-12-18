@@ -12,7 +12,7 @@ try:
 except Exception:
     code = None
     msg = ""
-for name in ("GetClockInInfo", "ReceiveClockInReward", "ClockInReward", "GetClockInReward"):
+for name in ("GetClockInInfo",):
     try:
         x = requests.post(f"https://manga.bilibili.com/twirp/activity.v1.Activity/{name}", headers=h, data={"platform": "android"}, timeout=30)
         print(name + ":", x.status_code, x.text)
@@ -20,7 +20,7 @@ for name in ("GetClockInInfo", "ReceiveClockInReward", "ClockInReward", "GetCloc
         print(name + ":", "ERROR", repr(e))
 if code == 0:
     print("簽到成功")
-elif ("already" in msg.lower() or code == "invalid_argument") and "platform" not in msg.lower():
+elif "不能重复签到" in msg or (("already" in msg.lower() or code == "invalid_argument") and "platform" not in msg.lower()):
     print("今日已簽到")
 else:
     sys.exit(1)
